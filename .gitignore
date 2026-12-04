@@ -6,3 +6,5 @@ graft/
 .env
 .env.*
 .npmrc
+build/
+*.skill

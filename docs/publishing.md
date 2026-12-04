@@ -24,19 +24,27 @@ the source. Keep documented behavior consistent with the shipped helpers.
 
 ## Publish a version
 
-For a subsequent release, update `CHANGELOG.md`, then choose the appropriate version:
+1. Add release notes under `## Unreleased` at the top of `CHANGELOG.md`.
+2. Bump the version with `npm version patch`, `minor` or `major`. The `version` script
+   (`scripts/version.mjs`) renames `Unreleased` to the new version and copies it into
+   `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`. npm then commits and tags.
+   `npm run check` fails if the manifests and `package.json` ever disagree.
+3. Push with `git push --follow-tags`.
 
-```sh
-npm version patch
-```
+The tag starts `.github/workflows/release.yml`. It checks that the tag matches
+`package.json`, runs `npm run check`, builds `kinetic-ui.skill` and creates the GitHub
+release with the changelog section as its notes.
 
-Keep the version in `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` in
-sync with `package.json`. Update those manifests before tagging the release; use
-`npm version patch --no-git-tag-version` when preparing all version changes in one commit.
-Commit the release files, create the matching version tag, and push the commit and tag.
+### npm
 
-For the first release, commit the files and create the matching `v0.1.0` tag before pushing.
-Authenticate and publish:
+Publishing from the workflow is off until you turn it on:
+
+1. On npmjs.com, open `@ralphjenrey/kinetic-ui` → Settings → Trusted publishing, and add
+   GitHub Actions with repository `ralphjenrey/kinetic-ui` and workflow `release.yml`.
+2. In the GitHub repository settings, add the variable `NPM_PUBLISH` with the value `true`.
+
+The workflow then publishes with provenance, using the `next` dist-tag for pre-releases
+such as `0.2.0-beta.1`. Until it is on, publish by hand after the release:
 
 ```sh
 npm login
@@ -45,7 +53,7 @@ npm publish --access public
 ```
 
 Complete any browser authentication or two-factor challenge npm requests. Never commit
-an npm token. `prepublishOnly` runs the JavaScript syntax check before publication.
+an npm token. `prepublishOnly` runs the checks before publication.
 An existing name and version cannot be published again; fixes require a new version.
 
 ## Verify publication

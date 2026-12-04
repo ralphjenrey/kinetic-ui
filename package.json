@@ -24,7 +24,8 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "check": "node --check references/interactions.js",
+    "check": "node --check references/interactions.js && node scripts/version.mjs --check",
+    "version": "node scripts/version.mjs && git add CHANGELOG.md .claude-plugin/plugin.json .codex-plugin/plugin.json",
     "prepublishOnly": "npm run check"
   },
   "publishConfig": {

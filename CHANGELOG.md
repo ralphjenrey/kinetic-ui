@@ -1,5 +1,13 @@
 # Changelog
 
+All notable changes are listed here. Versions follow [Semantic Versioning](https://semver.org/).
+
+## Unreleased
+
+- Add release automation: pushing a version tag creates the GitHub release with a `.skill` file and can publish to npm.
+- `npm version` now syncs the Claude Code and Codex plugin versions and the changelog, and `npm run check` fails if they drift.
+- Add screenshots of the three demos to the README.
+
 ## 0.1.1
 
 - Make the Skills CLI the primary agent installation method.
