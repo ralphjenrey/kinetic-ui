@@ -10,9 +10,25 @@ framework components, or runtime dependencies. The JavaScript helpers use browse
 
 ## Demos
 
-- [Demo 1](https://ralphjenrey.github.io/kinetic-ui-sample1)
-- [Demo 2](https://ralphjenrey.github.io/kinetic-ui-sample2)
-- [Demo 3](https://ralphjenrey.github.io/kinetic-ui-sample3)
+All three were built by an agent using this skill.
+
+### [Demo 1: studio landing page](https://ralphjenrey.github.io/kinetic-ui-sample1)
+
+![Demo 1: dark studio landing page with condensed headlines and an orange accent](.github/screenshots/demo1.png)
+
+### [Demo 2: software engineer portfolio](https://ralphjenrey.github.io/kinetic-ui-sample2)
+
+![Demo 2: light portfolio with a blue accent and a connected idea diagram](.github/screenshots/demo2.png)
+
+### [Demo 3: project dashboard](https://ralphjenrey.github.io/kinetic-ui-sample3)
+
+![Demo 3: dark project dashboard with stat cards, bar charts and a project table](.github/screenshots/demo3.png)
+
+### On mobile
+
+| Demo 1 | Demo 2 | Demo 3 |
+| --- | --- | --- |
+| <img src=".github/screenshots/demo1-mobile.png" alt="Demo 1 on a phone" width="240"> | <img src=".github/screenshots/demo2-mobile.png" alt="Demo 2 on a phone" width="240"> | <img src=".github/screenshots/demo3-mobile.png" alt="Demo 3 on a phone" width="240"> |
 
 ## Install
 
